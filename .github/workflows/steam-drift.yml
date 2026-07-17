@@ -1,0 +1,69 @@
+name: Steam drift check
+
+# The press kit ships copies of the store page's screenshots, so Steam changing
+# does not break the site — it just makes it quietly wrong. This notices.
+# It never edits the kit; it opens an issue and lets a human run the script.
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays, 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LABEL: steam-drift
+      TITLE: "Steam store page has drifted from the press kit"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare store page against img/.steam-manifest
+        id: check
+        run: |
+          set +e
+          python3 .github/steam-drift-check.py >report.md 2>stderr.txt
+          code=$?
+          set -e
+          if [ "$code" -eq 1 ]; then
+            echo "Drift check itself failed:"
+            cat stderr.txt
+            exit 1
+          fi
+          cat report.md
+          echo "drift=$([ "$code" -eq 2 ] && echo true || echo false)" >>"$GITHUB_OUTPUT"
+
+      # report.md is passed by path, never interpolated into the shell: it is
+      # markdown full of backticks, which would otherwise run as commands.
+      - name: Open or refresh the drift issue
+        if: steps.check.outputs.drift == 'true'
+        run: |
+          gh label create "$LABEL" --color d93f0b \
+            --description "Store page and press kit are out of sync" --force
+          existing=$(gh issue list --label "$LABEL" --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            # Refresh in place rather than commenting weekly — one issue, never a thread of nags.
+            gh issue edit "$existing" --body-file report.md
+            echo "Refreshed existing issue #$existing"
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file report.md
+          fi
+
+      - name: Close the drift issue once back in sync
+        if: steps.check.outputs.drift == 'false'
+        run: |
+          existing=$(gh issue list --label "$LABEL" --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "Store page and manifest match again — closing automatically."
+            echo "Closed #$existing"
+          else
+            echo "In sync, nothing open."
+          fi
