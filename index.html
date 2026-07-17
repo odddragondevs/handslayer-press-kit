@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handslayer — Press Kit</title>
+<meta name="description" content="Press kit for Handslayer, a single-player roguelike built around poker hands. Assets, fact sheet and contact for press and creators.">
+
+<meta property="og:title" content="Handslayer — Press Kit">
+<meta property="og:description" content="A single-player roguelike where every battle is fought with three poker hands at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://congdt7.github.io/handslayer-presskit/">
+<meta property="og:image" content="https://congdt7.github.io/handslayer-presskit/img/battle.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+/* Fonts shipped with the game (SIL Open Font License) — see fonts/ */
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/Cinzel-Bold.ttf") format("truetype");
+  font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("fonts/CinzelDecorative-Bold.ttf") format("truetype");
+  font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("fonts/CrimsonPro.ttf") format("truetype");
+  font-weight: 200 900; font-display: swap;
+}
+
+/* ── Tokens ─────────────────────────────────────────────
+   Palette pulled from the game itself: torchlit dungeon stone,
+   the amber of the Adventure button, the teal of Ready / Wishlist. */
+:root {
+  --ground:   #211A14;
+  --panel:    #2C2419;
+  --panel-2:  #382E21;
+  --edge:     #4E3D2C;
+  --text:     #F2EADD;
+  --muted:    #B0A08A;
+  --accent:   #F0AE4A;
+  --accent-d: #D08F28;
+  --steam:    #4A9DAA;
+
+  /* Suit archetypes — semantic, mapped to what each suit actually does */
+  --heart:   #D05F54;
+  --diamond: #E58A38;
+  --club:    #C4A03A;
+  --spade:   #6E96A8;
+
+  --maxw: 68rem;
+  --prose: 34rem;
+  --r: 4px;
+
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ground:   #D9D4C9;
+    --panel:    #EAE6DD;
+    --panel-2:  #F2EFE9;
+    --edge:     #BEB6A6;
+    --text:     #211A12;
+    --muted:    #6B5F4E;
+    --accent:   #9A6410;
+    --accent-d: #7A4E08;
+    --steam:    #226571;
+    --heart:   #983127;
+    --diamond: #9E4E10;
+    --club:    #6F5713;
+    --spade:   #3A5C6C;
+    --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 18px rgba(60,48,32,.14);
+  }
+}
+:root[data-theme="light"] {
+  --ground:   #D9D4C9;
+  --panel:    #EAE6DD;
+  --panel-2:  #F2EFE9;
+  --edge:     #BEB6A6;
+  --text:     #211A12;
+  --muted:    #6B5F4E;
+  --accent:   #9A6410;
+  --accent-d: #7A4E08;
+  --steam:    #226571;
+  --heart:   #983127;
+  --diamond: #9E4E10;
+  --club:    #6F5713;
+  --spade:   #3A5C6C;
+  --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 18px rgba(60,48,32,.14);
+}
+:root[data-theme="dark"] {
+  --ground:   #211A14;
+  --panel:    #2C2419;
+  --panel-2:  #382E21;
+  --edge:     #4E3D2C;
+  --text:     #F2EADD;
+  --muted:    #B0A08A;
+  --accent:   #F0AE4A;
+  --accent-d: #D08F28;
+  --steam:    #4A9DAA;
+  --heart:   #D05F54;
+  --diamond: #E58A38;
+  --club:    #C4A03A;
+  --spade:   #6E96A8;
+  --shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 8px 24px rgba(0,0,0,.3);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A faint torchlight wash from the top, the way the dungeon scenes are lit. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% -10%, rgba(240,174,74,.16), transparent 62%);
+  z-index: 0;
+}
+.wrap { position: relative; z-index: 1; }
+
+h1, h2, h3, .eyebrow, .btn, th {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-d); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.shell {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Masthead ───────────────────────────────────────── */
+.mast {
+  padding: 5rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: start;
+}
+.wordmark {
+  font-family: "Cinzel Decorative", Georgia, serif;
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+.tagline {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  color: var(--accent);
+  font-style: italic;
+  margin: 0;
+}
+.mast p.blurb {
+  margin: 0;
+  max-width: var(--prose);
+  color: var(--muted);
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.btn {
+  display: inline-block;
+  padding: .6rem 1.15rem;
+  border-radius: var(--r);
+  border: 1px solid var(--edge);
+  background: var(--panel-2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .82rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: border-color .15s, transform .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+.btn--steam { background: var(--steam); border-color: var(--steam); color: #fff; }
+.btn--steam:hover { color: #fff; filter: brightness(1.08); }
+
+/* Theme toggle — sits top-right, out of the masthead's reading order. */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle .icon-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-dark { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-light { display: none; }
+
+/* ── Sections ───────────────────────────────────────── */
+section { padding: 2.75rem 0; border-top: 1px solid var(--edge); }
+.eyebrow {
+  font-size: .72rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+.prose { max-width: var(--prose); }
+.prose p { margin: 0 0 1rem; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* ── Fact sheet ─────────────────────────────────────── */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1px;
+  background: var(--edge);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.fact { background: var(--panel); padding: .9rem 1.1rem; }
+.fact dt {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .15rem;
+}
+.fact dd { margin: 0; font-variant-numeric: tabular-nums; }
+.fact dd a { word-break: break-word; }
+.todo {
+  color: var(--muted);
+  font-style: italic;
+  opacity: .8;
+}
+
+/* ── Suits: the game's four archetypes ──────────────── */
+.suits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+.suit {
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--hue);
+  border-radius: var(--r);
+  background: var(--panel);
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.suit .glyph {
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--hue);
+}
+.suit h3 {
+  margin: 0;
+  font-size: .95rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.suit p { margin: 0; color: var(--muted); font-size: .95rem; }
+.s-heart   { --hue: var(--heart); }
+.s-diamond { --hue: var(--diamond); }
+.s-club    { --hue: var(--club); }
+.s-spade   { --hue: var(--spade); }
+
+/* ── Feature list ───────────────────────────────────── */
+.features { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; max-width: 46rem; }
+.features li { padding-left: 1.4rem; position: relative; }
+.features li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-size: .7rem;
+  line-height: 1.9;
+}
+
+/* ── Media gallery ──────────────────────────────────── */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+/* The battle shot is the one that explains the game — give it the full width. */
+.shot--wide { grid-column: 1 / -1; }
+figure { margin: 0; }
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--panel);
+}
+figure a {
+  display: block;
+  border-radius: var(--r);
+  transition: transform .15s;
+}
+figure a:hover { transform: translateY(-2px); }
+figure a:hover img { border-color: var(--accent); }
+
+/* ── Trailer ────────────────────────────────────────── */
+.trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.trailer iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.slot {
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--edge);
+  border-radius: var(--r);
+  background: var(--panel);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 1rem;
+  gap: .3rem;
+}
+.slot .slot-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .74rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.slot .slot-note { font-size: .85rem; color: var(--muted); }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+
+/* ── Requirements ───────────────────────────────────── */
+.specs { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+th, td { text-align: left; padding: .6rem .9rem; border-bottom: 1px solid var(--edge); }
+th {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+td { font-variant-numeric: tabular-nums; }
+
+/* ── Contact ────────────────────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.card {
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--panel);
+  padding: 1.1rem;
+}
+.card h3 {
+  margin: 0 0 .3rem;
+  font-size: .74rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card p { margin: 0; word-break: break-word; }
+
+.note {
+  border-left: 2px solid var(--accent);
+  padding: .1rem 0 .1rem 1rem;
+  color: var(--muted);
+  max-width: var(--prose);
+}
+
+footer {
+  border-top: 1px solid var(--edge);
+  padding: 2.5rem 0 4rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <span class="icon-light" aria-hidden="true">&#9788;</span>
+  <span class="icon-dark" aria-hidden="true">&#9789;</span>
+</button>
+<div class="wrap">
+<div class="shell">
+
+  <header class="mast">
+    <h1 class="wordmark">Handslayer</h1>
+    <p class="tagline">Three hands. One life. Every card counts.</p>
+    <p class="blurb">A single-player roguelike built around poker hands — where every battle is fought with three of them at once.</p>
+    <nav class="actions">
+      <a class="btn btn--steam" href="https://store.steampowered.com/app/4933730/">Wishlist on Steam</a>
+      <a class="btn" href="#media">Screenshots &amp; assets</a>
+      <a class="btn" href="mailto:teamv.gamestudio@gmail.com?subject=Handslayer%20%E2%80%94%20key%20request">Request a key</a>
+    </nav>
+  </header>
+
+  <section id="facts">
+    <p class="eyebrow">Fact sheet</p>
+    <dl class="facts">
+      <div class="fact"><dt>Developer</dt><dd>Odd Dragon</dd></div>
+      <div class="fact"><dt>Publisher</dt><dd>Odd Dragon (self-published)</dd></div>
+      <div class="fact"><dt>Based in</dt><dd class="todo">To add</dd></div>
+      <div class="fact"><dt>Release date</dt><dd>To be announced</dd></div>
+      <div class="fact"><dt>Platform</dt><dd>Windows 10/11 (64-bit)</dd></div>
+      <div class="fact"><dt>Players</dt><dd>Single-player</dd></div>
+      <div class="fact"><dt>Price</dt><dd class="todo">To be announced</dd></div>
+      <div class="fact"><dt>Languages</dt><dd>English</dd></div>
+      <div class="fact"><dt>Engine</dt><dd>Godot 4.6.1</dd></div>
+      <div class="fact"><dt>Steam App ID</dt><dd>4933730</dd></div>
+      <div class="fact"><dt>Demo App ID</dt><dd>4966800</dd></div>
+      <div class="fact"><dt>Store page</dt><dd><a href="https://store.steampowered.com/app/4933730/Handslayer/">store.steampowered.com</a></dd></div>
+      <div class="fact"><dt>Trailer</dt><dd><a href="https://www.youtube.com/watch?v=er2mZSFEhCs">youtube.com</a></dd></div>
+      <div class="fact"><dt>YouTube</dt><dd><a href="https://www.youtube.com/@OddDragonDevs">@OddDragonDevs</a></dd></div>
+    </dl>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">The game</p>
+    <div class="prose">
+      <h2>Poker, played as a tactical duel</h2>
+      <p>Every round you are dealt cards and must split them across <strong>three lanes</strong> — each lane a hand of its own. When both sides lock in, the lanes fight one at a time, left to right, and damage is worked out from card rank, your stats and your opponent's. A battle can end before the last lane is ever turned over.</p>
+      <p>Power stacks from several directions at once: <strong>suit bonuses</strong>, <strong>relics and artifacts</strong> picked up along the way, a <strong>skill tree</strong> that persists between runs, and active abilities that let you swap cards, reveal your opponent's hand, or lock a lane shut.</p>
+      <p>A branching map of battles, shops, rests and cursed nodes keeps asking the same question: play it safe, or get greedy.</p>
+    </div>
+  </section>
+
+  <section id="suits">
+    <p class="eyebrow">Four suits, four ways to build</p>
+    <div class="suits">
+      <div class="suit s-heart">
+        <span class="glyph" aria-hidden="true">&hearts;</span>
+        <h3>Hearts</h3>
+        <p>Attack &amp; Lifesteal</p>
+      </div>
+      <div class="suit s-diamond">
+        <span class="glyph" aria-hidden="true">&diams;</span>
+        <h3>Diamonds</h3>
+        <p>Crit Chance &amp; Crit Damage</p>
+      </div>
+      <div class="suit s-club">
+        <span class="glyph" aria-hidden="true">&clubs;</span>
+        <h3>Clubs</h3>
+        <p>Goldsteal &amp; Gold Bonus</p>
+      </div>
+      <div class="suit s-spade">
+        <span class="glyph" aria-hidden="true">&spades;</span>
+        <h3>Spades</h3>
+        <p>Defense &amp; Block</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="eyebrow">Features</p>
+    <ul class="features">
+      <li>Three hands per battle — split 15 cards across three lanes, fought left to right</li>
+      <li>Four suit archetypes that pull a run in completely different directions</li>
+      <li>Relics and artifacts with real trade-offs, not just upgrades</li>
+      <li>A skill tree that carries progress across runs</li>
+      <li>Active abilities: discard and redraw, reveal three of the opponent's cards, swap a card, lock a lane</li>
+      <li>A branching map of battle, shop, rest and cursed nodes</li>
+      <li>Four AI levels — Beginner, Normal, Pro, Expert</li>
+    </ul>
+  </section>
+
+  <section id="trailer">
+    <p class="eyebrow">Trailer</p>
+    <div class="trailer">
+      <iframe src="https://www.youtube-nocookie.com/embed/er2mZSFEhCs"
+              title="Handslayer — demo trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+    <p class="note" style="margin-top:1.25rem;">Also on <a href="https://www.youtube.com/watch?v=er2mZSFEhCs">YouTube</a> and on the <a href="https://store.steampowered.com/app/4933730/Handslayer/">Steam page</a>. More at <a href="https://www.youtube.com/@OddDragonDevs">@OddDragonDevs</a>.</p>
+  </section>
+
+  <section id="media">
+    <p class="eyebrow">Screenshots</p>
+    <h2>Media</h2>
+    <div class="shots">
+      <figure class="shot--wide">
+        <a href="img/battle.jpg">
+          <img src="img/battle.jpg" width="1920" height="1080"
+               alt="A battle in progress: fifteen cards split across three lanes — a full house of aces and queens scoring 334, a five-card straight scoring 210, and a lone king scoring 13 — with the opponent's hand still face down above and a Ready button in the centre.">
+        </a>
+        <figcaption>Fifteen cards, three lanes. Each lane is scored as its own poker hand, then fought left to right.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/run-map.jpg">
+          <img src="img/run-map.jpg" width="1920" height="1080"
+               alt="The branching run map, nodes joined by paths, with a tooltip showing an upcoming battle against The Tiger: 110 max HP, 22 attack, 3 defense.">
+        </a>
+        <figcaption>Every opponent's stats are shown before you commit to a route.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/character-select.jpg">
+          <img src="img/character-select.jpg" width="1920" height="1080"
+               alt="Character select showing eight characters — the Knight, Rogue, Cheater, Magician and Werewolf available, the Antimage, Shadow and Ruler locked — beside the Knight's full stat sheet.">
+        </a>
+        <figcaption>Eight characters, each with their own stat line and starting abilities.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/artifacts.jpg">
+          <img src="img/artifacts.jpg" width="1920" height="1080"
+               alt="An artifact choice between three cards: Masterwork Forge, Hidden Stash and Empty Coffers, each listing a gold cost and a trade-off.">
+        </a>
+        <figcaption>Artifacts are offered as a choice of three, and each one costs you something.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/cursed-relics.jpg">
+          <img src="img/cursed-relics.jpg" width="1920" height="1080"
+               alt="A cursed relic choice — Lifestealer, Domination Gold and Not Always a Block — each priced at ten percent of max HP.">
+        </a>
+        <figcaption>Cursed relics are paid for in health rather than gold.</figcaption>
+      </figure>
+      <figure>
+        <a href="img/boss.jpg">
+          <img src="img/boss.jpg" width="1920" height="1080"
+               alt="Late in a run, the map tooltip reveals a boss fight against The Monkey: 290 max HP, 44 attack, and a Card Ace Multiplier passive.">
+        </a>
+        <figcaption>Bosses sit at the end of a stage with a passive that bends the rules.</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="margin-top:1.5rem;">All screenshots are 1920&times;1080 — click any to open the full-size file, or take the lot as a <a href="handslayer-press-assets.zip">single zip</a>. Everything here may be used freely in coverage of the game.</p>
+  </section>
+
+  <section id="requirements">
+    <p class="eyebrow">System requirements</p>
+    <div class="specs">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">OS</th><td>Windows 10/11 (64-bit)</td><td>Windows 10/11 (64-bit)</td></tr>
+          <tr><th scope="row">Processor</th><td>Dual Core 2.0 GHz</td><td>Dual Core 2.4 GHz+</td></tr>
+          <tr><th scope="row">Memory</th><td>4 GB RAM</td><td>8 GB RAM</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="creators">
+    <p class="eyebrow">For creators</p>
+    <div class="prose">
+      <h2>Streaming and video</h2>
+      <p>You are free to record, stream and monetize video of Handslayer, on any platform, without asking us first. This includes ad-supported and sponsored content. You do not need a separate licence.</p>
+      <p>The screenshots and trailer on this page are yours to use in that coverage. If you need a key or an asset that isn't here, email <a href="mailto:teamv.gamestudio@gmail.com">teamv.gamestudio@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="studio">
+    <p class="eyebrow">The studio</p>
+    <div class="prose">
+      <h2>Odd Dragon</h2>
+      <p class="todo">To add: two or three sentences — who you are, how long you have been making games, why you made Handslayer.</p>
+      <h2 style="margin-top:2rem;font-size:1.1rem;">On the use of AI</h2>
+      <p>Handslayer uses generative AI for some of its visual assets. All gameplay systems were built by the developer.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">Contact</p>
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Press &amp; creator enquiries</h3>
+        <p><a href="mailto:teamv.gamestudio@gmail.com">teamv.gamestudio@gmail.com</a></p>
+      </div>
+      <div class="card">
+        <h3>X</h3>
+        <p><a href="https://x.com/odddragondevs">@odddragondevs</a></p>
+      </div>
+      <div class="card">
+        <h3>Discord</h3>
+        <p><a href="https://discord.gg/Cp6ZRdjT3">discord.gg</a></p>
+      </div>
+      <div class="card">
+        <h3>YouTube</h3>
+        <p><a href="https://www.youtube.com/@OddDragonDevs">@OddDragonDevs</a></p>
+      </div>
+      <div class="card">
+        <h3>Steam</h3>
+        <p><a href="https://store.steampowered.com/app/4933730/Handslayer/">Store page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Handslayer © Odd Dragon. Set in Cinzel and Crimson Pro, the same faces the game uses.</p>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem("theme"); } catch (e) {}
+  var system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  root.dataset.theme = stored || system;
+
+  document.querySelector(".theme-toggle").addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
