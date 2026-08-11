@@ -69,12 +69,11 @@
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-x-4">
-                        <!-- Game Logo -->
-                        <img src="img/logo.png"
-                            alt="Handslayer"
-                            class="h-14 w-auto object-contain drop-shadow-md">
+                        <!-- Wordmark. img/logo.png is no longer in the repo; drop it back in
+                             and swap this <h1> for an <img> if the real logo returns. -->
+                        <h1 class="title-font text-4xl md:text-5xl tracking-tight">Handslayer</h1>
                     </div>
-                    <p class="text-[#e94560] text-xl font-medium -mt-1">
+                    <p class="text-[#e94560] text-xl font-medium mt-1">
                         Three hands. One battle. Every card counts.
                     </p>
                 </div>
@@ -158,8 +157,8 @@
                         Handslayer is a roguelike where every battle is fought with <span class="font-bold text-[#e94560]">three poker hands at once</span>.
                     </p>
                     <p class="mt-3 text-slate-600">
-                        Split 15 cards across three hands, master four suit archetypes, choose Ancient Artifacts, and collect powerful relics with real trade-offs. 
-                        Deep synergies, a persistent skill tree, and a branching map full of tough choices.
+                        Embark with a party of three heroes, split 15 cards across their three lanes, master four suit archetypes, choose Ancient Artifacts, and buy cursed relics with your own health.
+                        Deep synergies, a persistent Mastery Tree, and a branching map full of tough choices.
                     </p>
                     
                     <div class="mt-4 flex flex-wrap gap-2">
@@ -184,9 +183,9 @@
         <div class="mt-8">
             <h2 class="section-header">THE GAME</h2>
             <div class="prose prose-slate max-w-none text-[15px] leading-relaxed text-slate-700">
-                <p>Forget traditional poker. In Handslayer, every round is a tactical duel. You are dealt 15 cards and must split them across <strong>three lanes</strong> — each lane scored as its own poker hand. When both sides lock in, the lanes fight left to right. Damage is calculated from card rank, hand type, your stats, items, suit bonuses, relics, and artifacts.</p>
-                
-                <p class="mt-3">A battle can end before the final lane showdown. Power stacks from multiple directions: four suit archetypes (Hearts = Attack &amp; Lifesteal, Diamonds = Critical Damage, Clubs = Gold &amp; Rewards, Spades = Defense &amp; Block), relics and Ancient Artifacts with meaningful trade-offs, a skill tree that persists between runs, and active abilities like discard &amp; redraw, reveal opponent cards, swap a card, or lock a lane.</p>
+                <p>Forget traditional poker. In Handslayer, every round is a tactical duel. You embark with a <strong>party of three heroes</strong>, one per lane, and each deal hands you 15 cards to split across those <strong>three lanes</strong> — each lane scored as its own poker hand. When both sides lock in, the lanes fight left to right. Damage is calculated from card rank, hand type, hero stats, gear, suit bonuses, relics, and artifacts.</p>
+
+                <p class="mt-3">A battle can end before the final lane showdown. Power stacks from multiple directions: four suit archetypes (Hearts = Attack &amp; Lifesteal, Diamonds = Critical Chance &amp; Damage, Clubs = Gold &amp; Rewards, Spades = Defense &amp; Block), relics and Ancient Artifacts with meaningful trade-offs, a Mastery Tree that persists between runs, per-lane and per-card modifiers that shift a hand up or down a tier, and mid-battle items like peeking at the opponent's cards or discarding to draw a suit you need.</p>
                 
                 <p class="mt-3">A branching map of battles, shops, rests, and cursed nodes constantly asks the same question: <strong>play it safe, or get greedy?</strong></p>
             </div>
@@ -201,20 +200,24 @@
                     <div><strong>Three Hands Per Battle</strong> — Split 15 cards across three lanes, fought left to right</div>
                 </div>
                 <div class="flex gap-x-3">
+                    <i class="fa-solid fa-users mt-1 text-[#e94560]"></i>
+                    <div><strong>A Party of Three Heroes</strong> — One per lane, each with its own stats and passive, swappable mid-battle</div>
+                </div>
+                <div class="flex gap-x-3">
                     <i class="fa-solid fa-gem mt-1 text-[#e94560]"></i>
                     <div><strong>Four Suit Archetypes</strong> — Completely different playstyles and strategies</div>
                 </div>
                 <div class="flex gap-x-3">
                     <i class="fa-solid fa-exchange-alt mt-1 text-[#e94560]"></i>
-                    <div><strong>Relics &amp; Artifacts with Trade-offs</strong> — Powerful effects that cost something real</div>
+                    <div><strong>Relics &amp; Artifacts with Trade-offs</strong> — Cursed relics are paid for in health, not gold</div>
                 </div>
                 <div class="flex gap-x-3">
                     <i class="fa-solid fa-tree mt-1 text-[#e94560]"></i>
-                    <div><strong>Persistent Skill Tree</strong> — Permanent upgrades that carry across runs</div>
+                    <div><strong>Persistent Mastery Tree</strong> — Diamonds earned in runs buy permanent unlocks</div>
                 </div>
                 <div class="flex gap-x-3">
                     <i class="fa-solid fa-magic mt-1 text-[#e94560]"></i>
-                    <div><strong>Active Abilities</strong> — Discard &amp; redraw, reveal cards, swap, lock lanes, and more</div>
+                    <div><strong>Gear &amp; Active Items</strong> — Equip gear to a hero, or spend items mid-battle to peek, discard and redraw</div>
                 </div>
                 <div class="flex gap-x-3">
                     <i class="fa-solid fa-map mt-1 text-[#e94560]"></i>
@@ -226,84 +229,97 @@
         <!-- Media Assets -->
         <div class="mt-8">
             <h2 class="section-header">MEDIA ASSETS</h2>
-            <p class="text-sm text-slate-600 mb-3">All screenshots are 1920×1080. Free to use for coverage with credit.</p>
+            <p class="text-sm text-slate-600 mb-3">All screenshots are 1920×1080 PNG, captured August 2026. Free to use for coverage with credit.</p>
             
             <div class="screenshot-grid">
-                <!-- Real screenshots from repo -->
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/battle_01.png" alt="Three poker hands battle" class="w-full h-full object-cover aspect-video">
+                    <img src="img/triple-straight-flush-small-size.png" alt="All three lanes hitting a Straight Flush in the same deal" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Fifteen cards, three lanes. Each lane scored as its own poker hand.</p>
-                    </div>
-                </div>
-                
-                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/artifact_01.png" alt="Ancient Artifacts choice" class="w-full h-full object-cover aspect-video">
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Artifacts offered as a choice of three — choose wisely.</p>
-                    </div>
-                </div>
-                
-                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/cursed_01.png" alt="Cursed Relics" class="w-full h-full object-cover aspect-video">
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Cursed relics are paid for in health or gold.</p>
-                    </div>
-                </div>
-                
-                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/map_stage_boss.png" alt="Boss encounter" class="w-full h-full object-cover aspect-video">
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Bosses with powerful passives that bend the rules.</p>
-                    </div>
-                </div>
-                
-                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/char_diamond.png" alt="Character selection" class="w-full h-full object-cover aspect-video">
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Eight characters, each with unique stat lines and starting abilities.</p>
-                    </div>
-                </div>
-                
-                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/map_stage_1.png" alt="Branching run map" class="w-full h-full object-cover aspect-video">
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Branching map of battles, shops, rests and cursed nodes.</p>
+                        <p class="text-white text-xs font-medium">Three Straight Flushes in a single deal — 466, 395 and 389 damage across the three lanes.</p>
                     </div>
                 </div>
 
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/battle_02.png" alt="Hand tier modifiers in battle" class="w-full h-full object-cover aspect-video">
+                    <img src="img/1-embark-01.png" alt="Embark screen: three heroes assigned to lanes 1, 2 and 3" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Modifiers push hands up or down a tier — a Straight can be worth less than a Pair.</p>
+                        <p class="text-white text-xs font-medium">Embark with a party of three heroes, one per lane — and swap their lanes mid-battle.</p>
                     </div>
                 </div>
 
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/shop_01.png" alt="Shop and inventory" class="w-full h-full object-cover aspect-video">
+                    <img src="img/5-battle-01.png" alt="Battle results: Full House against Full House in lane one" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Spend gold between fights on Attack, Control and Defense items — or pay to re-roll the stock.</p>
+                        <p class="text-white text-xs font-medium">Both sides lock in, then the lanes resolve left to right — 384 against 299 in lane one.</p>
                     </div>
                 </div>
 
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/shop_item_crit.png" alt="Legendary shop item" class="w-full h-full object-cover aspect-video">
+                    <img src="img/5-battle-02.png" alt="Battle with per-card bonuses and hand tier shifts" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Items run Common to Legendary, priced against the gold you're willing to risk.</p>
+                        <p class="text-white text-xs font-medium">Modifiers push hands up or down a tier — this Full House drops one, the Flush gains one.</p>
                     </div>
                 </div>
 
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/shop_item_crit_dmg.png" alt="Serious Strike item tooltip" class="w-full h-full object-cover aspect-video">
+                    <img src="img/5-battle-03.png" alt="Arranging three hands before locking them in" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">Stacking effects like +25% critical damage let a run specialise into a single win condition.</p>
+                        <p class="text-white text-xs font-medium">The opponent's cards stay face down while you arrange fifteen of your own across three lanes.</p>
                     </div>
                 </div>
 
                 <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                    <img src="img/skill_tree_01.png" alt="Meta-progression skill tree" class="w-full h-full object-cover aspect-video">
+                    <img src="img/2-artifacts-01.png" alt="Choosing one of three Ancient Artifacts" class="w-full h-full object-cover aspect-video">
                     <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                        <p class="text-white text-xs font-medium">A persistent skill tree spends gems earned across runs on permanent upgrades.</p>
+                        <p class="text-white text-xs font-medium">One artifact out of three: Empty Coffers pays 100 gold now and taxes every battle reward after.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/3-cursed-01.png" alt="Cursed Relics priced in max HP" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">Cursed relics are bought with health — double damage on every Ace for 14% of max HP.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/3-cursed-02.png" alt="Epic cursed relics with steeper HP costs" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">Epic relics cost more: +40% critical damage for 120 of the health you are currently standing on.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/4-battle-rewards-01.png" alt="Post-battle reward choice" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">Every win offers one reward out of three — a heal, a gold bonus, or a permanent party stat.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/4-battle-rewards-02.png" alt="The same reward choice on low health" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">The same three cards read differently at 141/500 HP: heal now, or keep scaling and hope.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/7-shop-01.png" alt="Shop and party inventory" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">Spend gold on gear, party stats and mid-battle items — or pay 22 to re-roll the whole stock.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/8-mastery-01.png" alt="Mastery Tree meta-progression" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">The Mastery Tree spends Diamonds earned across runs on permanent unlocks.</p>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                    <img src="img/6-end-run-01.png" alt="End of run summary with party and statistics" class="w-full h-full object-cover aspect-video">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                        <p class="text-white text-xs font-medium">A run ends in a full breakdown — damage, blocks, gold spent, and the Diamonds you keep.</p>
                     </div>
                 </div>
             </div>
@@ -314,7 +330,7 @@
                     <i class="fa-solid fa-download"></i>
                     <span>Download Full Asset ZIP</span>
                 </a>
-                <a href="https://www.youtube.com/watch?v=XiNDlq5S9xQ" target="_blank"
+                <a href="https://www.youtube.com/watch?v=J1QBxGybPno" target="_blank"
                    class="inline-flex items-center gap-x-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 rounded-3xl text-sm font-medium">
                     <i class="fa-brands fa-youtube text-red-600"></i>
                     <span>Watch Trailer</span>
@@ -360,7 +376,7 @@
         </div>
 
         <div class="text-center mt-8 text-xs text-slate-400">
-            Handslayer Press Kit • July 2026 • <a href="https://odddragondevs.github.io/handslayer-press-kit/" class="hover:underline">Full version with more assets</a>
+            Handslayer Press Kit • August 2026 • <a href="https://odddragondevs.github.io/handslayer-press-kit/" class="hover:underline">Full version with more assets</a>
         </div>
     </div>
 </body>
